@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>브랜드 디자인 실습</title>
+<meta name="claude:search" content="12단계 브랜드 디자인 실습 수업을 진행하는 대시보드. 단계별 한글 이미지 생성 프롬프트의 빈칸을 채워 바로 복사하고, 브랜드 기준 카드, 단계 타이머, 완료 체크, 학용품 브랜드 SAGAK 사례 이미지를 함께 본다. 흰 바탕에 검정 글씨와 청록색 버튼, 상단에 단계 썸네일 띠가 있는 수업용 워크북 화면.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&display=swap">
+<style>
+/* VOICE everyday — a teacher's working tool for a studio class
+   IDEA a design studio production run sheet: contact-sheet strip of 12 steps over a job ticket
+   PICTURE the step strip with case thumbnails, then the live prompt ticket with fill-in blanks
+   COLOUR paper white, ink black, vivid teal for every button, the current step and empty blanks; night ink ground
+   TYPE Sofia Sans Condensed 800 for step numbers and timer + Pretendard for all Korean text
+   LAYOUT header, full-width strip, then ticket left and sticky timer + brand card right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#111111,#f1efec);--mut:light-dark(#6b6b6b,#a19d97);--line:light-dark(#e3e1dd,#2d2a27);--soft:light-dark(#f5f4f1,#1c1a18);--acc:#00c9b4;--on:#00231f;--accd:light-dark(#007f72,#4fe8d6);--accs:color-mix(in srgb,var(--acc) 16%,transparent)}
+.go{background:var(--acc);color:var(--on);border:2px solid var(--acc);font-weight:700}
+.go:hover{background:#00b3a0;border-color:#00b3a0}
+.go:disabled{opacity:.35;cursor:default}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.num{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 14px}
+button:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body.big{zoom:1.18}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between;padding:22px max(4vw,16px) 16px;border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.top p{margin:6px 0 0;color:var(--mut);font-size:15px}
+.prog{display:flex;align-items:center;gap:12px;min-width:220px}
+.prog b{font-size:34px;line-height:1}
+.bar{flex:1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;min-width:120px}
+.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.note{padding:8px max(4vw,16px);font-size:14px;color:var(--mut);background:var(--soft)}
+</style>
+<header class="top">
+  <div>
+    <h1>브랜드 디자인 실습</h1>
+    <p>STEP 0 기획부터 STEP 11 엔딩 카드까지 · 12단계 · 권장 <span id="totalMin">150</span>분</p>
+  </div>
+  <div class="prog"><b class="num" id="doneN">0/12</b><div class="bar"><i id="barI"></i></div></div>
+  <div class="tools">
+    <button id="exSagak" class="go">SAGAK 예시로 채우기</button>
+    <button id="clearAll">빈칸 비우기</button>
+    <button id="bigBtn" aria-pressed="false">크게 보기</button>
+  </div>
+</header>
+<div class="note" id="note">빈칸(청록색)을 채우면 같은 이름의 빈칸이 모든 단계에 함께 채워집니다. 처음에는 SAGAK 예시가 채워져 있습니다. 입력한 내용은 이 브라우저에만 저장됩니다.</div>
+
+<style>
+.stripW{position:relative;border-bottom:1px solid var(--line)}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(4vw,16px);padding:14px max(4vw,16px);scrollbar-width:thin}
+.tile{flex:0 0 clamp(128px,12vw,170px);scroll-snap-align:start;text-align:left;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden;position:relative;min-height:0}
+.tile .th{aspect-ratio:16/9;background:#eee center/cover no-repeat}
+.tile .cap{display:flex;gap:8px;align-items:baseline;padding:7px 10px 9px}
+.tile .cap .num{font-size:22px;line-height:1;color:var(--mut)}
+.tile .cap span{font-size:14px;font-weight:600;line-height:1.25}
+.tile[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+.tile[aria-current=true] .cap .num{color:var(--accd)}
+.tile .ok{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:none;place-items:center;font-size:15px;font-weight:700}
+.tile.done .ok{display:grid}
+.tile.done .th{filter:grayscale(.6) brightness(.85)}
+</style>
+<nav class="stripW" aria-label="단계 선택"><div class="strip" id="strip"></div></nav>
+
+<style>
+.main{display:grid;gap:28px;padding:24px max(4vw,16px) 56px;max-width:1400px;margin:0 auto}
+@media(min-width:980px){.main{grid-template-columns:minmax(0,1fr) 340px}.side{position:sticky;top:16px;align-self:start}}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.head .num{font-size:52px;line-height:.9;color:var(--accd)}
+.head h2{margin:0;font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.02em}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:var(--soft);font-size:14px;white-space:nowrap}
+.head .grow{flex:1}
+#doneBtn{border:2px solid var(--acc);font-weight:700}
+#doneBtn[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.facts{display:grid;gap:12px;margin:18px 0 8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.facts div{border-top:2px solid var(--ink);padding-top:8px}
+.facts dt{font-size:13px;color:var(--mut);font-weight:600}
+.facts dd{margin:2px 0 0;font-size:15px}
+</style>
+<main class="main">
+<section id="step" aria-live="polite">
+  <div class="head">
+    <span class="num" id="sNum">0</span>
+    <h2 id="sTitle"></h2>
+    <span class="chip" id="sTool"></span>
+    <span class="chip"><span id="sMin"></span>분</span>
+    <span class="grow"></span>
+    <button id="doneBtn" aria-pressed="false">이 단계 완료</button>
+  </div>
+  <dl class="facts" id="facts"></dl>
+
+<style>
+.pr{border:1px solid var(--line);border-radius:12px;margin-top:18px;overflow:hidden}
+.pr .ph{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 16px;background:var(--soft)}
+.pr .ph h3{margin:0;font-size:17px}
+.att{font-size:13px;padding:2px 9px;border-radius:6px;border:1px dashed var(--mut);color:var(--mut);white-space:nowrap}
+.body{padding:16px;white-space:pre-wrap;font-size:16px;line-height:2}
+.body input{font:inherit;font-size:15px;line-height:1.4;border:0;border-bottom:2px solid var(--accd);background:var(--accs);color:var(--ink);padding:2px 6px;border-radius:4px 4px 0 0;max-width:100%}
+.body input.f{border-bottom-color:var(--ink);background:var(--soft);font-weight:600}
+.body input::placeholder{color:var(--accd);opacity:1}
+.pf{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}
+.pf .left{flex:1;font-size:14px;color:var(--mut)}
+.pf .left b{color:var(--accd)}
+.pf label{display:flex;align-items:center;gap:6px;font-size:14px;min-height:44px}
+.pf input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink)}
+.cp{min-width:104px}
+.cp.ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tip{margin-top:14px;padding:12px 16px;border-left:4px solid var(--acc);background:var(--soft);font-size:15px}
+details.cs{margin-top:18px;border:1px solid var(--line);border-radius:12px}
+details.cs summary{padding:12px 16px;cursor:pointer;font-weight:700;min-height:44px}
+</style>
+  <div id="prompts"></div>
+  <details class="cs" id="csBox"><summary>공통 스타일 (모든 이미지 프롬프트 끝에 자동으로 붙음)</summary><div class="body" id="csBody"></div></details>
+
+<style>
+.case{margin-top:28px;border-top:2px solid var(--ink);padding-top:14px}
+.case h3{font-size:20px;margin:0 0 4px}
+.case .proc{margin:0 0 14px;color:var(--mut);font-size:15px}
+.stage{position:relative;aspect-ratio:16/9;background:var(--soft);border-radius:10px;overflow:hidden;padding:0;border:0;width:100%;display:block;cursor:zoom-in}
+.stage img{width:100%;height:100%;object-fit:contain;display:block}
+.stage span{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-size:13px;padding:4px 10px;border-radius:6px}
+.cap2{font-size:15px;margin:8px 0 0;font-weight:600}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.thumbs button{padding:0;width:120px;height:68px;border-radius:8px;overflow:hidden;background:var(--soft);border:2px solid var(--line)}
+.thumbs button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.nav button{min-height:52px;padding:0 24px;font-size:17px}
+.lb{position:fixed;inset:0;background:rgba(10,10,10,.92);display:none;place-items:center;z-index:20;padding:24px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-width:100%;max-height:calc(100% - 40px);object-fit:contain}
+.lb p{color:#fff;margin:10px 0 0;text-align:center}
+</style>
+  <div class="case">
+    <h3>SAGAK 사례</h3>
+    <p class="proc" id="caseProc"></p>
+    <button class="stage" id="stage" aria-label="크게 보기"><img id="caseImg" alt=""><span>클릭해서 크게 보기</span></button>
+    <p class="cap2" id="caseCap"></p>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+  <div class="nav"><button id="prevBtn" class="go">← 이전 단계</button><button id="nextBtn" class="go">다음 단계 →</button></div>
+</section>
+
+<style>
+.side{display:grid;gap:18px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 10px;font-size:17px}
+.clock{font-size:clamp(64px,9vw,92px);line-height:.9;text-align:center;margin:6px 0 10px}
+.clock.end{color:var(--accd);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.tbar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.tbar i{display:block;height:100%;background:var(--acc);width:100%}
+.trow{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.bc{display:grid;gap:8px}
+.bc label{display:grid;gap:2px;font-size:13px;color:var(--mut);font-weight:600}
+.bc input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:40px}
+.bc input:placeholder-shown{border-color:var(--accd)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-left:6px}
+.card .row{display:flex;gap:8px;margin-top:12px}
+.card .row button{flex:1}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:10px;display:none;gap:12px;align-items:center;z-index:9;max-width:calc(100% - 32px)}
+.toast button{background:transparent;color:var(--bg);border-color:var(--bg);min-height:36px}
+</style>
+<aside class="side">
+  <div class="card">
+    <h3>단계 타이머 · <span id="tLabel">STEP 0</span></h3>
+    <div class="clock num" id="clock">20:00</div>
+    <div class="tbar"><i id="tBar"></i></div>
+    <div class="trow"><button id="tGo" class="go">시작</button><button id="tPlus">+1분</button><button id="tReset">리셋</button></div>
+  </div>
+  <div class="card">
+    <h3>브랜드 기준 카드</h3>
+    <div class="bc" id="card"></div>
+    <div class="row"><button id="cardCopy" class="go">카드 내용 복사</button></div>
+  </div>
+</aside>
+</main>
+<div class="lb" id="lb" role="dialog" aria-label="사례 이미지 크게 보기"><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+<div class="toast" id="toast" role="status"><span id="toastT"></span><button id="undoBtn">되돌리기</button></div>
+
+<script>
+{
+const CARD=[["브랜드명","예: SAGAK"],["제품군","예: 학용품·문구"],["타깃 고객","예: 1020 세대"],["분위기","예: 모던 미니멀"],["영문 슬로건","예: SHAPE YOUR THOUGHTS."],["한글 카피 1","포스터 첫 줄"],["한글 카피 2","포스터 둘째 줄"],["키워드 4개","영문 대문자 4개"],["메인 컬러 HEX","#111111"],["서브 컬러 HEX","#FFFFFF"],["포인트 컬러 HEX","#8C8C8C"],["어두운 컬러","반전 로고 배경"],["서체 스타일","예: 두꺼운 이탤릭 산세리프"],["그래픽 모티프","2~3개"],["무드 키워드 3개","예: 미니멀, 차분한, 정돈된"],["컬렉션 이름","예: NOTEBOOK"],["시그니처 제품","예: 사각 바디 펜"]];
+const CS=`브랜드 "{브랜드명}"의 디자인이야. 색은 {메인 컬러 HEX}, {서브 컬러 HEX}, {포인트 컬러 HEX}만 사용해. 서체는 {서체 스타일}. 그래픽 요소는 {그래픽 모티프}. 전체 분위기는 {무드 키워드 3개}. 광고 수준의 깔끔하고 사실적인 이미지, 16:9 가로형.
+철자가 틀린 글자, 요청하지 않은 문구, 지정하지 않은 색, 복잡한 배경, 어색한 손, 워터마크는 넣지 마.`;
+const S=[
+{t:"브랜딩 기획",tool:"텍스트 AI",m:20,goal:"브랜드의 이름·말·색·형태를 한 장으로 확정한다",out:"브랜드 기준 카드 (오른쪽 패널)",chk:"후보 5개 중 하나를 고르고, 카드 빈칸을 모두 채웠는가",
+ tip:"AI가 준 표를 그대로 쓰지 말고 고르고 다듬어서 오른쪽 ‘브랜드 기준 카드’에 옮겨 적으세요. 이후 모든 단계는 이 카드 값만 사용합니다.",
+ sagak:"학용품 브랜드로 정하고, 이름에 四角(반듯한 사각형)과 연필 소리 ‘사각사각’ 두 뜻을 담았습니다. 컬러는 블랙·화이트·그레이 5톤만 씁니다.",g:[["card","브랜드 기준 카드 — STEP 0의 결과물"]],
+ p:[{l:"브랜드 기획 프롬프트",a:"",st:0,x:`너는 브랜드 디렉터야. {제품군} 브랜드를 기획해줘.
+타깃은 {타깃 고객}, 원하는 분위기는 {분위기}야.
+아래 항목을 표로 정리해줘.
+1. 브랜드명 후보 5개와 각각의 의미 (영문 1~2단어, 발음이 쉬운 것)
+2. 슬로건 (영문 1줄 + 한글 1줄)
+3. 브랜드 키워드 4개 (영문 대문자)
+4. 컬러 4~5개 (이름, HEX 코드, 메인/서브/포인트 역할)
+5. 어울리는 서체 스타일과 그래픽 모티프 2~3개
+6. 마스코트 캐릭터 또는 브랜드 심볼 아이디어 1개
+7. 제품 라인업: 대표 컬렉션 3종, 시그니처 제품 1개, 굿즈 6개, 패키지 구성 6개`}]},
+{t:"로고 디자인",tool:"이미지 AI",m:15,goal:"모든 장면에 들어갈 기준 로고를 만든다",out:"기준 로고 + 반전 로고",chk:"철자가 정확한가, 단순해서 작게 써도 읽히는가",
+ tip:"확정한 로고는 ‘기준 로고’로 저장하고 이후 모든 단계에 첨부합니다.",
+ sagak:"모서리 하나가 열린 정사각형 심볼과 넓은 자간의 대문자 SAGAK. 열린 모서리는 ‘아직 채워지지 않은 생각의 틀’을 뜻합니다.",g:[["logo","1-A 기준 로고"]],
+ p:[{l:"1-A 기준 로고",a:"",st:1,x:`"{브랜드명}" 브랜드의 로고를 만들어줘. 영문 워드마크 "{브랜드명}"를 {서체 스타일}로 쓰고, {로고 그래픽 요소}를 함께 배치해.
+단순하고 기억하기 쉬운 형태로, 흰 배경에 {메인 컬러 HEX} 로고, 로고 외의 글자는 넣지 마.`},
+ {l:"1-B 반전 로고",a:"1-A",st:1,x:`첨부한 로고를 모양 그대로 유지하고, {어두운 컬러} 배경에 밝은 색 로고로 바꿔줘.`}]},
+{t:"브랜드 아이덴티티 보드",tool:"이미지 AI",m:15,goal:"브랜드의 규칙을 한 장의 보드로 보여준다",out:"가로형 브랜드 보드 1장",chk:"슬로건·키워드·컬러·서체·사진·소재가 모두 들어갔는가",
+ tip:"보드 속 인물이 마음에 들면 따로 저장해 두세요. STEP 6에서 같은 인물로 사용합니다.",
+ sagak:"로고·슬로건·키워드·5색 팔레트·서체·필기하는 학생 사진·제품·소재(종이, 알루미늄, 콘크리트, 크래프트)를 한 장에 정리했습니다.",g:[["board","브랜드 아이덴티티 보드"]],
+ p:[{l:"브랜드 보드",a:"기준 로고",st:1,x:`"{브랜드명}"의 브랜드 아이덴티티 보드를 가로형 한 장으로 만들어줘.
+그리드 레이아웃에 아래 항목을 섹션 제목과 함께 배치해.
+- 첨부한 로고 (크게)
+- SLOGAN: "{영문 슬로건}"
+- KEYWORDS: {키워드 4개}를 라벨 형태로
+- COLOR PALETTE: {컬러 이름과 HEX} 색상 칩
+- TYPOGRAPHY: ABCDEFG 1234567890
+- 대표 무드 사진: {타깃 인물}이 {사용 제품}을 사용하는 장면
+- PRODUCT: 대표 제품 썸네일 2~3개
+- MATERIAL & TEXTURE: {소재 3~4가지} 질감 샘플
+정돈된 디자인 프레젠테이션 스타일로.`}]},
+{t:"캐릭터 또는 브랜드 심볼",tool:"이미지 AI",m:15,goal:"브랜드를 대표하는 얼굴(캐릭터) 또는 형태(심볼·패턴)를 만든다",out:"캐릭터 또는 패턴 3종 + 연출컷",chk:"3-A와 3-B 중 하나만 골랐는가, 이후 단계에 쓸 단독 이미지를 저장했는가",
+ tip:"3-A(캐릭터)와 3-B(심볼·패턴) 중 브랜드에 어울리는 쪽 하나를 고른 뒤 3-C로 연출컷을 만드세요.",
+ sagak:"캐릭터와 패턴을 모두 만든 사례입니다. 사각 지우개 캐릭터 ‘큐비’, 그리고 심볼로 만든 그리드·도트·사선 패턴 3종.",g:[["character","3-A 캐릭터 ‘큐비’"],["pattern","3-B 패턴 3종 — GRID · DOT · DIAGONAL"]],
+ p:[{l:"3-A 캐릭터",a:"기준 로고",st:1,x:`"{브랜드명}"의 마스코트 캐릭터 "{캐릭터 이름}"을 만들어줘.
+{동물/사물}을 모티프로 한 {캐릭터 스타일} 캐릭터야.
+성격은 {성격 2~3개}, 외형 특징은 {외형 특징}.
+의상이나 소품에 첨부한 로고를 넣어줘.
+전신 정면, 서 있는 자세, 밝은 회색 단색 배경.`},
+ {l:"3-B 브랜드 심볼 & 패턴",a:"기준 로고",st:1,x:`첨부한 로고의 {심볼 요소}를 활용해 반복 패턴 3종을 만들어줘.
+1) {패턴 1}  2) {패턴 2}  3) {패턴 3}
+정사각형 타일 3개를 나란히, 이음매 없는 패턴, 브랜드 컬러만 사용.`},
+ {l:"3-C 연출컷",a:"3-A 또는 3-B",st:1,x:`첨부한 이미지를 그대로 유지하고, {연출 배경 색} 배경 위에 {그래픽 모티프}로 감싸는 연출컷을 만들어줘. 가운데 배치, 여백 충분히.`}]},
+{t:"대표 컬렉션 3종",tool:"이미지 AI",m:10,goal:"같은 제품을 세 가지 방향으로 전개한다",out:"A/B/C 컬렉션 보드",chk:"A는 로고, B는 캐릭터/심볼, C는 슬로건 중심으로 서로 다른가",
+ tip:"세 제품의 크기와 배치를 똑같이 맞춰야 컬렉션처럼 보입니다.",
+ sagak:"같은 A5 노트를 블랙(모눈)·화이트(도트)·그레이(무지, 심볼 엠보싱) 세 가지로 전개했습니다.",g:[["notebooks","노트 컬렉션 A / B / C"],["v-notebook-pen","응용: 세로형 제품 이미지"]],
+ p:[{l:"컬렉션 보드",a:"기준 로고, STEP 3",st:1,x:`"{브랜드명} / {컬렉션 이름} COLLECTION" 제품 소개 보드를 만들어줘.
+같은 종류의 {컬렉션 제품} 3개를 나란히 배치해.
+A. {A 이름}: {A 디자인}
+B. {B 이름}: {B 디자인}
+C. {C 이름}: {C 디자인}
+상단에 타이틀, 각 제품 아래에 A/B/C 라벨.
+밝은 회색 스튜디오 배경, 실제 소재 질감과 부드러운 그림자.`}]},
+{t:"시그니처 제품",tool:"이미지 AI",m:10,goal:"브랜드를 상징하는 단 하나의 제품을 만든다",out:"제품 기준컷 + 광고 연출컷",chk:"기준컷이 흰 배경 측면 사진인가, 연출컷에서 디자인이 바뀌지 않았는가",
+ tip:"이 제품은 STEP 6·8·9에 똑같은 모습으로 나와야 합니다. 5-A를 꼭 저장하세요.",
+ sagak:"단면이 정사각형인 무광 블랙 알루미늄 펜. 측면에 SAGAK 각인, 실버 팁.",g:[["pen","5-A 제품 기준컷"],["v-notebook-pen","응용: 노트와 함께 연출"]],
+ p:[{l:"5-A 제품 기준컷",a:"기준 로고",st:1,x:`"{브랜드명}"의 시그니처 제품 {시그니처 제품}을 디자인해줘.
+형태는 {형태}, 소재는 {소재}, 색은 {컬러 구성}, 첨부한 로고를 {로고 위치}에 넣어줘.
+측면(또는 3/4 각도) 제품 사진, 흰 배경, 디테일이 잘 보이게.`},
+ {l:"5-B 광고 연출컷",a:"5-A",st:1,x:`첨부한 제품을 디자인 그대로 유지하고, {연출 배경} 위에 {연출 요소}를 더한 광고용 이미지로 만들어줘. 제품이 화면의 주인공이 되도록, 극적인 조명.`}]},
+{t:"룩북 · 라이프스타일 화보",tool:"이미지 AI",m:15,goal:"제품이 실제로 쓰이는 장면을 화보로 만든다",out:"가로형 화보 1장",chk:"STEP 2 인물과 같은 사람인가, 오른쪽에 글자 넣을 여백이 있는가",
+ tip:"이 화보는 STEP 9 팝업 화면과 STEP 10 포스터 배경으로 다시 씁니다.",
+ sagak:"STEP 2 보드의 학생이 창가 책상에서 블랙 노트에 사각 펜으로 필기합니다. 오른쪽 벽은 포스터 문구용으로 비워 두었습니다.",g:[["lookbook","데스크 화보 — 오른쪽 여백 확보"]],
+ p:[{l:"화보",a:"STEP 2 인물, STEP 4·5 제품",st:1,x:`첨부한 인물과 같은 사람이 {장소}에서 첨부한 제품을 {사용하는 모습}을 담은 화보 사진을 만들어줘. 인물 수는 {인물 수}, 포즈는 {포즈}, 조명은 {조명}.
+제품과 로고가 잘 보이게 하고, 화면 오른쪽에는 문구를 넣을 빈 공간을 남겨줘. 잡지 화보 스타일.`}]},
+{t:"굿즈 컬렉션",tool:"이미지 AI",m:10,goal:"일상에서 브랜드를 만나는 소품을 만든다",out:"굿즈 진열 이미지 1장",chk:"6개 모두 로고·캐릭터/심볼을 서로 다르게 활용했는가",
+ tip:"굿즈마다 로고만 붙이지 말고, 캐릭터·패턴·슬로건을 골고루 나눠 쓰게 지도하세요.",
+ sagak:"필통, 알루미늄 자, 사각 지우개, 메모패드, 스티키노트, 펜꽂이, 스티커. 심볼·로고·그리드 패턴을 제품마다 다르게 썼습니다.",g:[["goods","데스크 굿즈 컬렉션"],["v-desk","응용: 세로형 연출"]],
+ p:[{l:"굿즈 진열",a:"기준 로고, STEP 3",st:1,x:`"{브랜드명} / GOODS COLLECTION" 굿즈 진열 이미지를 만들어줘.
+높이가 다른 흰색 단상 위에 아래 6가지를 배치하고, 각 제품 아래에 영문 이름 라벨을 붙여줘.
+{굿즈 1}, {굿즈 2}, {굿즈 3}, {굿즈 4}, {굿즈 5}, {굿즈 6}
+로고와 캐릭터/심볼을 제품마다 다르게 활용해.
+밝은 회색 배경, 상업 제품 사진 스타일.`}]},
+{t:"패키지 디자인",tool:"이미지 AI",m:10,goal:"구매부터 개봉까지의 경험을 디자인한다",out:"패키지 소개 보드 1장",chk:"박스 안 제품이 STEP 5와 같은가, 포장지에 STEP 3 패턴을 썼는가",
+ tip:"위에서 내려다본 구도로 6개를 정렬하면 보드가 깔끔해집니다.",
+ sagak:"쇼핑백, 펜 케이스(안에 STEP 5 펜), 노트 띠지, 행택, 그리드 패턴 포장지, THANK YOU 카드, 크래프트 박스.",g:[["packaging","패키지 디자인 보드"]],
+ p:[{l:"패키지 보드",a:"기준 로고, STEP 3, STEP 5",st:1,x:`"{브랜드명} / PACKAGING DESIGN" 패키지 소개 보드를 만들어줘.
+아래 6가지를 배치하고 각 아이템 아래에 영문 이름을 적어줘.
+- 쇼핑백: {쇼핑백 디자인}
+- 제품 박스: 열린 상태, 안에 첨부한 시그니처 제품
+- 택(태그) 또는 띠지: {태그 디자인}
+- 포장지: STEP 3 패턴 활용 + 씰 스티커
+- THANK YOU 카드: 캐릭터/심볼 + 슬로건
+- {추가 아이템}: {추가 아이템 디자인}
+위에서 내려다본 구도, 밝은 회색 배경, 고급 패키지 목업 스타일.`}]},
+{t:"팝업스토어",tool:"이미지 AI",m:15,goal:"지금까지 만든 모든 것을 한 공간에 모은다",out:"팝업스토어 정면 투시도 1장",chk:"로고·조형물·컬렉션·시그니처 제품·굿즈·화보가 모두 보이는가",
+ tip:"첨부 이미지가 많을수록 일관성이 좋아집니다. 한 번에 안 되면 존(구역)별로 나눠 수정하세요.",
+ sagak:"흰 갤러리 공간. 중앙에 블랙 큐브 심볼, 벽면 그리드 패턴, NOTEBOOK·PEN·DESK 존, 화보를 띄운 대형 화면.",g:[["popup","팝업스토어 정면 투시도"]],
+ p:[{l:"팝업스토어",a:"기준 로고, STEP 3·4·5·6·7",st:1,x:`"{브랜드명}" 팝업스토어 인테리어를 정면 투시도로 만들어줘.
+- 입구 상단: 입체 로고 간판
+- 중앙: {중앙 조형물}과 집중 조명
+- 왼쪽: {컬렉션 이름} 컬렉션 진열 존
+- 안쪽: {시그니처 제품} 진열 존
+- 오른쪽: 굿즈 진열 존과 계산대
+- 벽면: 첨부한 화보를 띄운 대형 화면, 슬로건 그래픽
+바닥과 벽 마감은 {마감재}, 조명은 {조명 스타일}.
+사실적인 건축 인테리어 렌더링, 넓은 화각.`}]},
+{t:"키비주얼 포스터",tool:"이미지 AI + 편집",m:10,goal:"화보를 광고 포스터로 완성한다",out:"가로형 포스터 1장 (한글 카피 포함)",chk:"헤드라인 철자, 한글 카피를 편집 프로그램에서 넣었는가",
+ tip:"한글 카피는 이미지 AI에 맡기지 말고 포토샵·캔바·캡컷 등에서 직접 얹습니다.",
+ sagak:"STEP 6 화보 오른쪽 여백에 재단선이 있는 사각 프레임과 SHAPE YOUR THOUGHTS. 를 얹었습니다. 세로형 응용도 함께 만들었습니다.",g:[["poster","가로형 키비주얼 포스터"],["v-poster","세로형 포스터"],["v-character","캐릭터 포스터 — 한글 카피는 편집에서"]],
+ p:[{l:"포스터",a:"STEP 6 화보",st:0,x:`첨부한 화보를 배경으로 광고 포스터를 만들어줘.
+빈 공간에 큰 헤드라인 "{영문 슬로건}"을 {서체 스타일}로 넣고, 오른쪽 위에 작은 로고, 하단에 "{브랜드명} — {컬렉션 이름} COLLECTION" 문구.
+헤드라인 아래에는 한글 카피 두 줄이 들어갈 빈 공간을 남겨줘.`},
+ {l:"편집에서 넣을 한글 카피",a:"",st:0,x:`{한글 카피 1}
+{한글 카피 2}`}]},
+{t:"엔딩 슬로건 카드",tool:"이미지 AI",m:5,goal:"브랜드 필름을 마무리할 한 장을 만든다",out:"엔딩 카드 1장",chk:"강조 단어 하나만 포인트 컬러인가, 아래에 자막 여백이 있는가",
+ tip:"인트로(로고)와 같은 배경색으로 맞추면 처음과 끝이 이어집니다.",
+ sagak:"로고 심볼과 같은 ‘열린 사각 프레임’ 안에 슬로건. 인트로(로고)처럼 흰 배경으로 맞췄습니다.",g:[["ending","엔딩 카드"],["ending-char","응용: 캐릭터 + 한글 카피 버전"]],
+ p:[{l:"엔딩 카드",a:"기준 로고",st:1,x:`{엔딩 배경 색} 배경 가운데에 슬로건 "{영문 슬로건}"을 크게 넣어줘.
+핵심 단어 "{강조 단어}"만 {포인트 컬러 HEX}로 강조하고, 주변에 {그래픽 모티프}를 더해줘. 첨부한 로고는 작게 {엔딩 로고 위치}에 배치.
+아래쪽에 자막이 들어갈 여백을 남겨줘. 단순하고 인상적으로.`}]}
+];
+const EX={
+sagak:{"브랜드명":"SAGAK","제품군":"학용품·문구","타깃 고객":"미니멀 데스크를 좋아하는 중고등·대학생","분위기":"정돈되고 차분한 모던 미니멀","영문 슬로건":"SHAPE YOUR THOUGHTS.","한글 카피 1":"복잡할 필요 없어.","한글 카피 2":"생각을 사각에 담다.","키워드 4개":"CLARITY, FOCUS, STRUCTURE, SIMPLICITY","메인 컬러 HEX":"#111111","서브 컬러 HEX":"#FFFFFF","포인트 컬러 HEX":"#8C8C8C","어두운 컬러":"블랙 #111111","서체 스타일":"넓은 자간의 기하학적 그로테스크 대문자","그래픽 모티프":"정사각형, 5mm 그리드, 가는 선, 재단선","무드 키워드 3개":"미니멀, 정돈된, 차분한","컬렉션 이름":"NOTEBOOK","시그니처 제품":"사각 바디 펜",
+"로고 그래픽 요소":"왼쪽에 한쪽 모서리가 열린 정사각형 심볼","컬러 이름과 HEX":"BLACK #111111, WHITE #FFFFFF, LIGHT GRAY #E6E6E6, MID GRAY #8C8C8C, CHARCOAL #3A3A3A","타깃 인물":"20대 초반 대학생 1명","사용 제품":"노트와 펜","소재 3~4가지":"무광 종이, 크래프트 보드, 블랙 알루미늄, 화이트 오크",
+"캐릭터 이름":"큐비","동물/사물":"사각 지우개","캐릭터 스타일":"미니멀 3D","성격 2~3개":"차분함, 꼼꼼함","외형 특징":"점 눈과 짧은 선 입, 가는 팔로 연필을 든 모습","심볼 요소":"모서리가 열린 사각형","패턴 1":"5mm 그리드 위 심볼 반복","패턴 2":"도트 그리드와 작은 검정 사각형","패턴 3":"가는 사선과 열린 사각형","연출 배경 색":"밝은 회색",
+"컬렉션 제품":"A5 노트","A 이름":"GRID EDITION","A 디자인":"블랙 커버, 흰 작은 로고, 5mm 모눈 내지","B 이름":"DOT EDITION","B 디자인":"화이트 커버, 검정 작은 로고, 도트 내지","C 이름":"PLAIN EDITION","C 디자인":"그레이 커버, 큰 사각 심볼 엠보싱, 무지 내지",
+"형태":"단면이 정사각형인 펜","소재":"무광 블랙 아노다이징 알루미늄, 실버 팁","컬러 구성":"블랙 바디에 실버 팁, 회색 각인","로고 위치":"바디 한쪽 면 레이저 각인","연출 배경":"흰 모눈 종이","연출 요소":"펜이 그은 검은 선 한 줄과 길고 선명한 그림자",
+"장소":"창가의 화이트 오크 책상","사용하는 모습":"블랙 모눈 노트에 사각 펜으로 필기하는 모습","인물 수":"1명","포즈":"책상에 앉아 고개를 숙이고 필기","조명":"부드러운 아침 햇살과 창틀 그림자",
+"굿즈 1":"무광 블랙 필통","굿즈 2":"알루미늄 자","굿즈 3":"사각 지우개","굿즈 4":"정사각형 메모패드","굿즈 5":"스티키노트","굿즈 6":"사각 펜꽂이",
+"쇼핑백 디자인":"흰 종이에 검정 끈, 작은 검정 로고","태그 디자인":"정사각형 흰 택에 검정 끈","추가 아이템":"크래프트 택배 박스","추가 아이템 디자인":"검정 로고 스탬프",
+"중앙 조형물":"대형 블랙 큐브 심볼 조형물","마감재":"흰 벽과 밝은 회색 콘크리트 바닥","조명 스타일":"사각 매립 천장 조명, 갤러리 조명","엔딩 배경 색":"흰색","강조 단어":"THOUGHTS.","엔딩 로고 위치":"아래"}};
+const KEY="brandLab.v2";let lastStep=-1;
+let st={v:{...EX.sagak},done:[],step:0,big:false,cs:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v)st={...st,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const RX=/\{([^{}]+)\}/g;
+const fill=t=>t.replace(RX,(m,k)=>(st.v[k]||"").trim()||m);
+const holes=t=>[...t.matchAll(RX)].filter(m=>!(st.v[m[1]]||"").trim()).length;
+const sz=(k)=>Math.max(4,Math.min(60,Math.ceil([...(st.v[k]||k)].reduce((a,c)=>a+(/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/.test(c)?1.75:1),0))+2));
+const tpl=t=>esc(t).replace(/\{([^{}]+)\}/g,(m,k)=>{const r=k.replace(/&amp;/g,"&");const v=st.v[r]||"";return `<input data-k="${esc(r)}" value="${esc(v)}" placeholder="${esc(r)}" size="${sz(r)}" class="${v.trim()?"f":""}" aria-label="${esc(r)}">`});
+
+function strip(){
+  $("strip").innerHTML=S.map((s,i)=>`<button class="tile${st.done.includes(i)?" done":""}" data-i="${i}" aria-current="${i===st.step}">
+  <div class="th" style="background-image:url(img/${s.g[0][0]}.jpg)"></div>
+  <span class="ok">✓</span><div class="cap"><span class="num">${i}</span><span>${s.t}</span></div></button>`).join("");
+  const n=st.done.length;$("doneN").textContent=`${n}/12`;$("barI").style.width=`${n/12*100}%`;
+}
+function card(){
+  $("card").innerHTML=CARD.map(([k,h])=>`<label><span>${esc(k)}${/HEX/.test(k)&&/^#[0-9a-f]{3,6}$/i.test(st.v[k]||"")?`<span class="sw" style="background:${st.v[k]}"></span>`:""}</span><input data-k="${esc(k)}" value="${esc(st.v[k]||"")}" placeholder="${esc(h)}"></label>`).join("");
+}
+function step(){
+  const i=st.step,s=S[i];
+  $("sNum").textContent=i;$("sTitle").textContent=s.t;$("sTool").textContent=s.tool;$("sMin").textContent=s.m;
+  $("doneBtn").setAttribute("aria-pressed",st.done.includes(i));$("doneBtn").textContent=st.done.includes(i)?"완료됨 ✓":"이 단계 완료";
+  $("facts").innerHTML=[["목표",s.goal],["산출물",s.out],["체크 포인트",s.chk]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  $("prompts").innerHTML=s.p.map((p,j)=>`<article class="pr" data-j="${j}"><div class="ph"><h3>${p.l}</h3>${p.a?`<span class="att">첨부: ${p.a}</span>`:""}</div>
+  <div class="body">${tpl(p.x)}</div>
+  <div class="pf"><span class="left" data-h="${j}"></span>${p.st?`<label><input type="checkbox" data-cs="${j}" ${st.cs[i+"-"+j]===false?"":"checked"}> 공통 스타일 포함</label>`:""}<button class="cp go" data-cp="${j}">복사</button></div></article>`).join("")
+  +`<div class="tip">${s.tip}</div>`;
+  $("csBox").style.display=s.p.some(p=>p.st)?"":"none";$("csBody").innerHTML=tpl(CS);
+  $("caseProc").textContent=s.sagak;
+  $("thumbs").innerHTML=s.g.length>1?s.g.map(([f,c],k)=>`<button data-g="${k}" aria-label="${c}"><img src="img/${f}.jpg" alt=""></button>`).join(""):"";
+  pick(0);
+  $("prevBtn").disabled=i===0;$("nextBtn").disabled=i===11;
+  counts();if(lastStep!==i){timerSet(s.m*60);lastStep=i}$("tLabel").textContent=`STEP ${i}`;
+  history.replaceState(null,"",`#step-${i}`);
+}
+let gi=0;
+function pick(k){const g=S[st.step].g[k];gi=k;$("caseImg").src=`img/${g[0]}.jpg`;$("caseImg").alt=`SAGAK 사례: ${g[1]}`;$("caseCap").textContent=g[1];
+  document.querySelectorAll("#thumbs button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.g===k));}
+function counts(){
+  S[st.step].p.forEach((p,j)=>{const el=document.querySelector(`[data-h="${j}"]`);if(!el)return;
+    const inc=p.st&&st.cs[st.step+"-"+j]!==false;const n=holes(p.x)+(inc?holes(CS):0);
+    el.innerHTML=n?`빈칸 <b>${n}</b>개 남음`:"빈칸을 모두 채웠어요";});
+}
+function go(i){st.step=Math.max(0,Math.min(11,i));save();strip();step();
+  document.querySelector(`.tile[data-i="${st.step}"]`)?.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"});}
+
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(k===undefined)return;
+  st.v[k]=e.target.value;save();
+  document.querySelectorAll("input[data-k]").forEach(x=>{if(x.dataset.k===k){if(x!==e.target)x.value=e.target.value;if(x.closest(".body")){x.size=sz(k);x.classList.toggle("f",!!e.target.value.trim())}}});
+  counts();});
+document.addEventListener("change",e=>{if(e.target.dataset.cs!==undefined){st.cs[st.step+"-"+e.target.dataset.cs]=e.target.checked;save();counts()}
+  if(e.target.closest("#card"))card();});
+
+async function copy(t,btn){let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){
+    try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(e2){}}
+  const o=btn.textContent;btn.textContent=ok?"복사됨":"복사 실패";btn.classList.toggle("ok",ok);setTimeout(()=>{btn.textContent=o;btn.classList.remove("ok")},1400);}
+$("prompts").addEventListener("click",e=>{const j=e.target.dataset.cp;if(j===undefined)return;
+  const p=S[st.step].p[+j];let t=fill(p.x);if(p.st&&st.cs[st.step+"-"+j]!==false)t+="\n\n"+fill(CS);copy(t,e.target);});
+$("cardCopy").onclick=e=>copy("[브랜드 기준 카드]\n"+CARD.map(([k])=>`${k}: ${st.v[k]||""}`).join("\n"),e.target);
+$("strip").addEventListener("click",e=>{const t=e.target.closest(".tile");if(t)go(+t.dataset.i)});
+$("thumbs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.g)});
+$("stage").onclick=()=>{const g=S[st.step].g[gi];$("lbImg").src=`img/${g[0]}.jpg`;$("lbCap").textContent=g[1];$("lb").classList.add("on")};
+$("lb").onclick=()=>$("lb").classList.remove("on");
+$("prevBtn").onclick=()=>go(st.step-1);$("nextBtn").onclick=()=>go(st.step+1);
+$("doneBtn").onclick=()=>{const i=st.step;st.done=st.done.includes(i)?st.done.filter(x=>x!==i):[...st.done,i];save();strip();step()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lb").classList.remove("on");if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+  if(e.key==="ArrowRight")go(st.step+1);if(e.key==="ArrowLeft")go(st.step-1);});
+
+let undo=null,tt;
+function swap(v,msg){undo={v:{...st.v},done:[...st.done]};st.v=v;save();card();step();
+  $("toastT").textContent=msg;$("toast").style.display="flex";clearTimeout(tt);tt=setTimeout(()=>$("toast").style.display="none",6000);}
+$("undoBtn").onclick=()=>{if(!undo)return;st.v=undo.v;st.done=undo.done;undo=null;save();card();strip();step();$("toast").style.display="none"};
+$("exSagak").onclick=()=>swap({...EX.sagak},"SAGAK 예시로 채웠어요.");
+$("clearAll").onclick=()=>swap({},"모든 빈칸을 비웠어요.");
+const big=()=>{document.body.classList.toggle("big",st.big);$("bigBtn").setAttribute("aria-pressed",st.big);$("bigBtn").textContent=st.big?"보통 크기":"크게 보기"};
+$("bigBtn").onclick=()=>{st.big=!st.big;save();big()};
+
+let total=0,left=0,run=null;
+const show=()=>{const m=Math.floor(Math.abs(left)/60),s=Math.abs(left)%60;$("clock").textContent=`${left<0?"-":""}${m}:${String(s).padStart(2,"0")}`;
+  $("clock").classList.toggle("end",left<=0);$("tBar").style.width=`${Math.max(0,left/total*100)}%`;};
+function timerSet(sec){clearInterval(run);run=null;total=left=sec;$("tGo").textContent="시작";show()}
+$("tGo").onclick=()=>{if(run){clearInterval(run);run=null;$("tGo").textContent="계속"}else{run=setInterval(()=>{left--;show()},1000);$("tGo").textContent="일시정지"}};
+$("tPlus").onclick=()=>{left+=60;total=Math.max(total,left);show()};
+$("tReset").onclick=()=>timerSet(S[st.step].m*60);
+
+$("totalMin").textContent=S.reduce((a,s)=>a+s.m,0);
+const h=/^#step-(\d+)$/.exec(location.hash);if(h)st.step=Math.min(11,+h[1]);
+addEventListener("hashchange",()=>{const m=/^#step-(\d+)$/.exec(location.hash);if(m&&+m[1]!==st.step)go(+m[1])});
+big();card();strip();step();
+}
+</script>
+</body>
+</html>
