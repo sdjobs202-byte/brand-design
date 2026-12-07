@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>브랜드 디자인 실습</title>
-<meta name="claude:search" content="12단계 브랜드 디자인 실습 수업을 진행하는 대시보드. 단계별 한글 이미지 생성 프롬프트의 빈칸을 채워 바로 복사하고, 브랜드 기준 카드, 단계 타이머, 완료 체크, 학용품 브랜드 SAGAK 사례 이미지를 함께 본다. 흰 바탕에 검정 글씨와 청록색 버튼, 상단에 단계 썸네일 띠가 있는 수업용 워크북 화면.">
+<meta name="claude:search" content="12단계 브랜드 디자인 실습 수업을 진행하는 대시보드. STEP 0에서 제품군·분위기·타깃 등 6가지를 고르면 STEP 11까지 한글 이미지 생성 프롬프트의 빈칸이 자동으로 채워지고, 바로 복사할 수 있다. 또한 브랜드 기준 카드, 단계 타이머, 완료 체크, 학용품 브랜드 SAGAK 사례 이미지를 함께 본다. 흰 바탕에 검정 글씨와 청록색 버튼, 상단에 단계 썸네일 띠가 있는 수업용 워크북 화면.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&display=swap">
 <style>
@@ -45,7 +45,7 @@ body.big{zoom:1.18}
 <header class="top">
   <div>
     <h1>브랜드 디자인 실습</h1>
-    <p>STEP 0 기획부터 STEP 11 엔딩 카드까지 · 12단계 · 권장 <span id="totalMin">150</span>분</p>
+    <p>STEP 0에서 기획 6가지만 고르면 STEP 11까지 자동으로 채워집니다 · 12단계 · 권장 <span id="totalMin">150</span>분</p>
   </div>
   <div class="prog"><b class="num" id="doneN">0/12</b><div class="bar"><i id="barI"></i></div></div>
   <div class="tools">
@@ -54,7 +54,7 @@ body.big{zoom:1.18}
     <button id="bigBtn" aria-pressed="false">크게 보기</button>
   </div>
 </header>
-<div class="note" id="note">빈칸(청록색)을 채우면 같은 이름의 빈칸이 모든 단계에 함께 채워집니다. 처음에는 SAGAK 예시가 채워져 있습니다. 입력한 내용은 이 브라우저에만 저장됩니다.</div>
+<div class="note" id="note">STEP 0에서 내 브랜드를 고르고 ‘자동 구성하기’를 누르세요. 처음에는 SAGAK 예시가 채워져 있습니다. 어떤 빈칸이든 고치면 같은 이름의 빈칸이 모든 단계에 함께 바뀝니다. 입력한 내용은 이 브라우저에만 저장됩니다.</div>
 
 <style>
 .stripW{position:relative;border-bottom:1px solid var(--line)}
@@ -116,9 +116,32 @@ body.big{zoom:1.18}
 .cp{min-width:104px}
 .cp.ok{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tip{margin-top:14px;padding:12px 16px;border-left:4px solid var(--acc);background:var(--soft);font-size:15px}
+.plan{border:2px solid var(--acc);border-radius:14px;padding:20px;margin-top:18px}
+.plan h3{margin:0;font-size:22px}
+.plan .sub{color:var(--mut);font-size:14px;margin:4px 0 0}
+.plan .q{margin-top:18px}
+.plan .q>b{display:block;font-size:16px;margin-bottom:8px}
+.plan .q small{font-weight:400;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;display:inline-flex}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips label>span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:99px;font-size:15px;background:var(--bg)}
+.chips input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}
+.chips input:focus-visible+span{outline:2px solid var(--accd);outline-offset:2px}
+.dots{display:inline-flex}.dots i{width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.18);margin-right:-4px}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.plan input[type=text]{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;flex:1;min-width:200px}
+.plan input[type=color]{width:60px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:3px;cursor:pointer}
+.genrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.genrow .big{min-height:58px;font-size:18px;padding:0 28px}
+.res{margin-top:18px;border-radius:12px;background:var(--soft);padding:18px;display:grid;gap:6px}
+.res .nm{font-size:32px;font-weight:800;letter-spacing:.03em;line-height:1.1}
+.res .sl{font-size:17px}
+.sw3{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.sw3 i{width:30px;height:30px;border-radius:6px;border:1px solid rgba(0,0,0,.12)}
 details.cs{margin-top:18px;border:1px solid var(--line);border-radius:12px}
 details.cs summary{padding:12px 16px;cursor:pointer;font-weight:700;min-height:44px}
 </style>
+  <div id="planner"></div>
   <div id="prompts"></div>
   <details class="cs" id="csBox"><summary>공통 스타일 (모든 이미지 프롬프트 끝에 자동으로 붙음)</summary><div class="body" id="csBody"></div></details>
 
@@ -194,8 +217,8 @@ const CARD=[["브랜드명","예: SAGAK"],["제품군","예: 학용품·문구"]
 const CS=`브랜드 "{브랜드명}"의 디자인이야. 색은 {메인 컬러 HEX}, {서브 컬러 HEX}, {포인트 컬러 HEX}만 사용해. 서체는 {서체 스타일}. 그래픽 요소는 {그래픽 모티프}. 전체 분위기는 {무드 키워드 3개}. 광고 수준의 깔끔하고 사실적인 이미지, 16:9 가로형.
 철자가 틀린 글자, 요청하지 않은 문구, 지정하지 않은 색, 복잡한 배경, 어색한 손, 워터마크는 넣지 마.`;
 const S=[
-{t:"브랜딩 기획",tool:"텍스트 AI",m:20,goal:"브랜드의 이름·말·색·형태를 한 장으로 확정한다",out:"브랜드 기준 카드 (오른쪽 패널)",chk:"후보 5개 중 하나를 고르고, 카드 빈칸을 모두 채웠는가",
- tip:"AI가 준 표를 그대로 쓰지 말고 고르고 다듬어서 오른쪽 ‘브랜드 기준 카드’에 옮겨 적으세요. 이후 모든 단계는 이 카드 값만 사용합니다.",
+{t:"브랜딩 기획",tool:"자동 구성",m:20,goal:"6가지를 고르면 STEP 1~11의 빈칸이 자동으로 채워진다",out:"브랜드 기준 카드 + 채워진 전체 프롬프트",chk:"자동으로 채운 값 중 내 브랜드와 안 맞는 칸을 고쳤는가",
+ tip:"자동으로 채운 값은 출발점입니다. ‘다른 조합으로 다시’를 누르면 슬로건·키워드·캐릭터 이름이 바뀌고, 어떤 칸이든 직접 고쳐 쓸 수 있어요. 오른쪽 기준 카드를 고치면 모든 단계에 함께 반영됩니다.",
  sagak:"학용품 브랜드로 정하고, 이름에 四角(반듯한 사각형)과 연필 소리 ‘사각사각’ 두 뜻을 담았습니다. 컬러는 블랙·화이트·그레이 5톤만 씁니다.",g:[["card","브랜드 기준 카드 — STEP 0의 결과물"]],
  p:[{l:"브랜드 기획 프롬프트",a:"",st:0,x:`너는 브랜드 디렉터야. {제품군} 브랜드를 기획해줘.
 타깃은 {타깃 고객}, 원하는 분위기는 {분위기}야.
@@ -318,9 +341,54 @@ sagak:{"브랜드명":"SAGAK","제품군":"학용품·문구","타깃 고객":"�
 "굿즈 1":"무광 블랙 필통","굿즈 2":"알루미늄 자","굿즈 3":"사각 지우개","굿즈 4":"정사각형 메모패드","굿즈 5":"스티키노트","굿즈 6":"사각 펜꽂이",
 "쇼핑백 디자인":"흰 종이에 검정 끈, 작은 검정 로고","태그 디자인":"정사각형 흰 택에 검정 끈","추가 아이템":"크래프트 택배 박스","추가 아이템 디자인":"검정 로고 스탬프",
 "중앙 조형물":"대형 블랙 큐브 심볼 조형물","마감재":"흰 벽과 밝은 회색 콘크리트 바닥","조명 스타일":"사각 매립 천장 조명, 갤러리 조명","엔딩 배경 색":"흰색","강조 단어":"THOUGHTS.","엔딩 로고 위치":"아래"}};
+const MOODS={
+minimal:{l:"미니멀 모던",c:[["블랙","#111111"],["화이트","#FFFFFF"],["미드 그레이","#8C8C8C"]],dark:"블랙 #111111",font:"넓은 자간의 기하학적 그로테스크 대문자",motif:"정사각형, 가는 선, 그리드, 재단선",mk:"미니멀, 정돈된, 차분한",kw:["CLARITY, FOCUS, STRUCTURE, SIMPLICITY","ESSENTIAL, CALM, ORDER, PURE"],logo:["모서리 하나가 열린 정사각형 심볼","글자 하나를 단순한 도형으로 바꾼 심볼"],cs:"미니멀 3D",pers:"차분함, 꼼꼼함, 담백함",sym:"열린 사각형",pat:["가는 그리드 위 심볼 반복","도트 그리드와 작은 사각형","가는 사선과 도형 윤곽"],bgc:"밝은 회색",sbg:"흰 종이",sfx:"길고 선명한 그림자와 가는 선 한 줄",light:"부드러운 아침 햇살과 창틀 그림자",ls:"사각 매립 조명, 갤러리 조명",fin:"흰 벽과 밝은 회색 콘크리트 바닥",end:"흰색",bag:"흰 종이에 검정 끈, 작은 검정 로고",slo:[["LESS, BUT CLEARER.","복잡할 필요 없어.","필요한 것만 남기다."],["KEEP IT SIMPLE.","덜어낼수록 선명해진다.","단순함이 기준이 된다."],["SHAPE YOUR THOUGHTS.","복잡할 필요 없어.","생각을 반듯하게 담다."]]},
+street:{l:"스트리트 에너지",c:[["블랙","#111111"],["아이보리","#F5F5F0"],["네온 라임","#CBF83E"]],dark:"블랙 #111111",font:"아주 두꺼운 이탤릭 산세리프",motif:"궤도 스우시, 반짝이는 별, 네온 글로우",mk:"어반, 에너제틱, 자신감",kw:["FREEDOM, IDENTITY, ENERGY, CONFIDENCE","BOLD, MOVE, LOUD, REAL"],logo:["글자를 감싸는 궤도 스우시와 반짝이는 별","글자 옆에 번개처럼 튀는 스트로크"],cs:"3D 귀여운 치비",pers:"시크함, 자신감, 장난기",sym:"4각 별",pat:["별과 로고 반복","스우시 라인 반복","하프톤 도트"],bgc:"검정",sbg:"검정 배경",sfx:"{p} 궤도 링과 별, 아래쪽 글로우",light:"강한 오후 햇빛과 사선 그림자",ls:"원형 헤일로 조명과 네온 프레임",fin:"검정 벽과 콘크리트 바닥, 네온 라인",end:"검정",bag:"검정 종이에 포인트 컬러 손잡이와 큰 로고",slo:[["BE YOUR OWN MOOD.","남들과 같을 필요 없어.","나만의 무드를 입어."],["MAKE YOUR MOVE.","망설이지 말고 움직여.","시선은 네가 이끌어."],["OWN THE STREET.","정해진 길은 없어.","내가 가는 곳이 길이 된다."]]},
+natural:{l:"내추럴 친환경",c:[["올리브 그린","#5E6B45"],["오트 베이지","#EFE8DC"],["테라코타","#C46A45"]],dark:"딥 그린 #2F3A26",font:"부드러운 곡선의 휴머니스트 산세리프",motif:"잎사귀 라인, 손그림 곡선, 종이 질감",mk:"따뜻한, 자연스러운, 편안한",kw:["NATURE, CARE, SLOW, BALANCE","GREEN, GENTLE, PURE, ROOTED"],logo:["새싹 모양 손그림 심볼","잎사귀 한 장을 단순화한 심볼"],cs:"부드러운 점토 질감 3D",pers:"느긋함, 다정함, 성실함",sym:"잎사귀",pat:["잎사귀 실루엣 반복","손그림 물결선","작은 씨앗 도트"],bgc:"오트 베이지",sbg:"린넨 천과 나무 판",sfx:"나뭇잎 그림자와 부드러운 햇살",light:"따뜻한 아침 햇살과 나뭇잎 그림자",ls:"따뜻한 펜던트 조명과 자연광",fin:"원목 선반과 석회 미장 벽, 초록 식물",end:"오트 베이지",bag:"크래프트지에 면 끈, 초록 로고 스탬프",slo:[["GROWN WITH CARE.","천천히, 정성스럽게.","자연에서 온 하루."],["SLOW AND KIND.","서두르지 않아도 괜찮아.","오늘을 다정하게."],["BACK TO NATURE.","가장 자연스러운 선택.","숨 쉬듯 편안하게."]]},
+luxury:{l:"럭셔리 프리미엄",c:[["딥 네이비","#14213D"],["크림","#F6F1E7"],["샴페인 골드","#C9A86A"]],dark:"딥 네이비 #14213D",font:"가늘고 우아한 세리프 대문자",motif:"얇은 골드 라인, 모노그램, 아치 프레임",mk:"우아한, 절제된, 고급스러운",kw:["ELEGANCE, CRAFT, HERITAGE, DETAIL","PRESTIGE, GRACE, RARE, TIMELESS"],logo:["이니셜 모노그램과 얇은 골드 테두리","아치 프레임 안의 이니셜"],cs:"정교한 3D 미니어처",pers:"기품, 여유, 섬세함",sym:"모노그램",pat:["모노그램 반복","얇은 골드 격자","아치 라인"],bgc:"딥 네이비",sbg:"벨벳 천과 대리석",sfx:"부드러운 스포트라이트와 골드 반사광",light:"따뜻하고 낮은 스포트라이트",ls:"간접 조명과 골드 스포트라이트",fin:"대리석 바닥과 짙은 원목 벽, 골드 몰딩",end:"딥 네이비",bag:"딥 네이비 종이에 골드 박 로고와 리본 손잡이",slo:[["MADE TO LAST.","오래 머무는 아름다움.","디테일이 품격이 된다."],["QUIETLY EXCEPTIONAL.","조용히, 그러나 특별하게.","당신의 기준을 높이다."],["THE ART OF DETAIL.","보이지 않는 곳까지.","완성은 디테일에서."]]},
+pop:{l:"키치 팝",c:[["핫핑크","#FF4FA3"],["레몬 옐로","#FFE14D"],["코발트 블루","#2E5BFF"]],dark:"코발트 블루 #2E5BFF",font:"둥글고 두꺼운 버블 레터링",motif:"말풍선, 지그재그, 스티커, 하트",mk:"유쾌한, 발랄한, 대담한",kw:["FUN, BOLD, PLAY, HAPPY","POP, LOUD, CUTE, WILD"],logo:["통통 튀는 말풍선과 작은 하트","글자 끝에 붙은 스티커 별"],cs:"통통한 2D 스티커 일러스트",pers:"수다스러움, 엉뚱함, 긍정적",sym:"하트",pat:["하트와 별 스티커","지그재그 라인","체커보드"],bgc:"레몬 옐로",sbg:"컬러 블록 배경",sfx:"튀어나오는 스티커와 반짝이 효과",light:"밝고 평평한 스튜디오 조명",ls:"컬러 네온 사인과 밝은 조명",fin:"컬러 블록 벽과 체커보드 바닥",end:"핫핑크",bag:"레몬 옐로 종이에 핑크 손잡이와 스티커 로고",slo:[["POP YOUR DAY!","오늘도 신나게.","하루를 톡톡 튀게."],["STAY PLAYFUL.","재밌으면 그걸로 충분해.","나답게 웃자."],["MAKE IT FUN!","심심할 틈 없이.","매일이 이벤트처럼."]]},
+retro:{l:"레트로 빈티지",c:[["머스터드","#D9A441"],["크림","#F4EBD9"],["브릭 레드","#A63A2B"]],dark:"다크 브라운 #3B2A20",font:"70년대 느낌의 굵은 세리프",motif:"선버스트, 세 줄 스트라이프, 오래된 인쇄 질감",mk:"따뜻한, 향수 어린, 정겨운",kw:["TIMELESS, WARM, CLASSIC, MEMORY","VINTAGE, HONEST, CRAFT, GROOVE"],logo:["둥근 엠블럼 배지와 줄무늬","글자 아래 세 줄 스트라이프"],cs:"빈티지 카툰 일러스트",pers:"넉살 좋음, 다정함, 고집",sym:"엠블럼 배지",pat:["세 줄 스트라이프","선버스트","빈티지 체크"],bgc:"크림",sbg:"오래된 나무 테이블",sfx:"따뜻한 필름 색감과 그레인",light:"늦은 오후의 따뜻한 햇빛",ls:"전구색 펜던트와 네온 사인",fin:"체크 타일 바닥과 원목 벽",end:"크림",bag:"크림 종이에 줄무늬 띠와 엠블럼 로고",slo:[["GOOD OLD NEW.","익숙해서 더 좋은.","시간이 만든 멋."],["TIMELESS VIBES.","유행은 지나도 멋은 남는다.","오래 함께할 하나."],["REWIND YOUR STYLE.","그때 그 느낌 그대로.","다시 꺼내 입는 추억."]]},
+future:{l:"퓨처 테크",c:[["딥 블랙","#0B0D12"],["실버","#C9CED6"],["일렉트릭 블루","#2F6BFF"]],dark:"딥 블랙 #0B0D12",font:"각진 와이드 테크 산세리프",motif:"빛나는 라인, 홀로그램, 회로 그리드",mk:"미래적, 정밀한, 스마트한",kw:["INNOVATION, SPEED, SMART, NEXT","PRECISION, FLOW, POWER, FUTURE"],logo:["빛나는 라인으로 그린 기하학 심볼","글자 사이를 가로지르는 빛의 선"],cs:"매끈한 3D 로봇 스타일",pers:"똑똑함, 침착함, 호기심",sym:"육각형",pat:["회로 라인","홀로그램 격자","도트 매트릭스"],bgc:"딥 블랙",sbg:"어두운 금속 표면",sfx:"{p} 라이트 라인과 홀로그램 반사",light:"차가운 블루 림 라이트",ls:"LED 라인 조명과 홀로그램 디스플레이",fin:"무광 금속 벽과 반사되는 검정 바닥",end:"딥 블랙",bag:"무광 블랙 종이에 실버 박 로고",slo:[["DESIGNED FOR NEXT.","다음은 이미 시작됐어.","내일을 손에 쥐다."],["BEYOND TODAY.","더 빠르게, 더 똑똑하게.","미래를 먼저 만나다."],["FUTURE IN HAND.","생각보다 가까운 미래.","기술을 일상처럼."]]},
+cute:{l:"귀엽고 다정한",c:[["피치","#FFB8A0"],["버터 크림","#FFF4D6"],["민트","#8FD9C4"]],dark:"코코아 브라운 #5A3E36",font:"동글동글한 라운드 산세리프",motif:"구름, 작은 하트, 둥근 모서리",mk:"다정한, 포근한, 사랑스러운",kw:["WARM, SOFT, JOY, FRIEND","CUTE, COZY, SMILE, HUG"],logo:["구름 모양 심볼","작은 얼굴이 숨어 있는 둥근 심볼"],cs:"말랑한 3D 캐릭터",pers:"다정함, 수줍음, 명랑함",sym:"구름",pat:["구름과 하트","파스텔 도트","물결 스캘럽"],bgc:"버터 크림",sbg:"파스텔 단색 배경",sfx:"작은 구름과 반짝이, 부드러운 그림자",light:"부드럽고 밝은 확산광",ls:"둥근 펜던트 조명과 파스텔 간접조명",fin:"둥근 아치 벽과 파스텔 바닥",end:"버터 크림",bag:"버터 크림 종이에 피치색 손잡이와 캐릭터 로고",slo:[["SMALL JOY, EVERY DAY.","작은 행복을 매일.","오늘도 말랑하게."],["HELLO, LITTLE HAPPINESS.","너에게 다정한 하루.","곁에 두고 싶은 기분."],["STAY SOFT.","천천히 웃어도 괜찮아.","포근함을 선물해."]]}
+};
+const CATS={
+stationery:{l:"문구·학용품",coll:"A5 노트",cn:"NOTEBOOK",sig:"시그니처 펜",shape:"단면이 각진 슬림한 펜",mat:"무광 알루미늄 바디, 메탈 팁",lp:"바디 측면 각인",use:"노트와 펜",mats:"무광 종이, 크래프트 보드, 알루미늄, 원목",place:"창가의 원목 책상",scene:"노트에 펜으로 필기하는 모습",pose:"책상에 앉아 고개를 숙이고 필기",ppl:"1명",goods:["필통","자","지우개","메모패드","스티키노트","펜꽂이"],tag:"정사각형 택",ex:["노트 띠지","로고와 에디션 이름"],obj:"사각 지우개",names:["큐비","지우","몽당이"],look:"점 눈과 짧은 입, 가는 팔로 연필을 든 모습",bn:["SAGAK","LINEA","NOTA"]},
+fashion:{l:"패션·의류",coll:"오버핏 반팔 티셔츠",cn:"T-SHIRT",sig:"스니커즈",shape:"로우탑 스니커즈",mat:"가죽·메쉬 갑피, 청키 아웃솔",lp:"측면 뒤꿈치 쪽",use:"티셔츠와 후드",mats:"코튼 저지, 데님, 가죽, 콘크리트",place:"도심 콘크리트 계단",scene:"로고 티셔츠와 스니커즈를 입고 서 있거나 앉아 있는 모습",pose:"한 명은 서서 주머니에 손, 한 명은 계단에 앉기",ppl:"2명",goods:["볼캡","에코백","양말","키링","스티커 세트","텀블러"],tag:"로고 택과 슬로건 택 2종",ex:["신발 박스","뚜껑에 큰 로고, 안쪽 패턴 티슈"],obj:"고양이",names:["무디","냥코","루키"],look:"선글라스를 머리에 얹고 후드와 카고팬츠를 입은 모습",bn:["MOOD ON","URBANE","NOWHERE"]},
+beauty:{l:"뷰티·화장품",coll:"립스틱",cn:"LIP",sig:"에센스 세럼",shape:"스포이드가 달린 유리병",mat:"반투명 유리, 무광 캡",lp:"병 정면 실크 인쇄",use:"세럼과 크림",mats:"반투명 유리, 무광 플라스틱, 물결 질감, 대리석",place:"햇살 드는 욕실 세면대 앞",scene:"세럼을 손등에 떨어뜨려 바르는 모습",pose:"거울 앞에서 얼굴 가까이 손을 든 클로즈업",ppl:"1명",goods:["파우치","손거울","헤어밴드","화장솜 케이스","미니 샘플 키트","립밤"],tag:"제품 정보 카드",ex:["단상자","제품 이름과 성분 아이콘"],obj:"물방울",names:["또롱","드롭이","물리"],look:"투명하고 동그란 몸, 볼이 발그레한 모습",bn:["DEWY","PURE LAB","SOOM"]},
+cafe:{l:"카페·디저트",coll:"테이크아웃 컵",cn:"CUP",sig:"시그니처 라테",shape:"투명 테이크아웃 컵에 담긴 음료",mat:"투명 컵, 종이 슬리브, 크림 토핑",lp:"컵 슬리브",use:"커피와 디저트",mats:"원두, 크라프트지, 원목, 도자기",place:"창가 카페 테이블",scene:"컵을 들고 웃으며 대화하는 모습",pose:"테이블에 마주 앉아 컵을 드는 모습",ppl:"2명",goods:["머그컵","텀블러","원두 패키지","코스터","쿠키 틴케이스","에코백"],tag:"음료 이름 스티커",ex:["디저트 박스","창으로 디저트가 보이는 상자"],obj:"곰",names:["모카","라떼곰","콩이"],look:"앞치마를 두르고 작은 컵을 든 모습",bn:["BEAN DAY","SOFT CUP","DAL"]},
+living:{l:"리빙·인테리어",coll:"쿠션 커버",cn:"CUSHION",sig:"디퓨저",shape:"둥근 유리병에 리드 스틱",mat:"유리, 원목 마개",lp:"병 정면 라벨",use:"쿠션과 디퓨저",mats:"린넨, 원목, 도자기, 유리",place:"햇살 드는 거실 소파",scene:"소파에 기대 책을 읽는 모습",pose:"소파에 편하게 기대 앉기",ppl:"1명",goods:["머그컵","캔들","트레이","코스터","패브릭 포스터","룸 스프레이"],tag:"향 정보 카드",ex:["선물 상자","리본과 향 이름 카드"],obj:"작은 화분",names:["포트","새싹이","초록이"],look:"화분 몸에 작은 잎 두 장이 머리처럼 난 모습",bn:["HAUS","NOOK","MAUM"]},
+tech:{l:"테크·전자기기",coll:"스마트폰 케이스",cn:"CASE",sig:"무선 이어폰",shape:"작고 둥근 이어폰과 충전 케이스",mat:"무광 폴리카보네이트, 메탈 힌지",lp:"케이스 뚜껑",use:"이어폰과 스마트폰",mats:"무광 플라스틱, 알루미늄, 실리콘, 유리",place:"도시 야경이 보이는 작업 공간",scene:"이어폰을 끼고 노트북으로 작업하는 모습",pose:"책상에 앉아 화면을 바라보는 모습",ppl:"1명",goods:["충전 케이블","노트북 파우치","마우스패드","스마트톡","스티커 세트","키링"],tag:"제품 사양 카드",ex:["제품 상자","슬라이드 박스에 제품 실루엣 인쇄"],obj:"작은 로봇",names:["비트","볼트","픽셀"],look:"둥근 화면 얼굴에 점 눈, 안테나가 달린 모습",bn:["NEXO","PULSE","WAVE"]},
+pet:{l:"반려동물",coll:"반려견 하네스",cn:"HARNESS",sig:"반려동물 이동 가방",shape:"어깨에 메는 이동 가방",mat:"방수 나일론, 메쉬 창",lp:"가방 앞면 패치",use:"하네스와 장난감",mats:"나일론, 플리스, 고무, 원목",place:"햇살 좋은 공원 잔디밭",scene:"반려견과 함께 산책하며 웃는 모습",pose:"쪼그려 앉아 강아지를 쓰다듬기",ppl:"1명과 강아지 1마리",goods:["밥그릇","장난감 공","산책 파우치","이름표","담요","간식 통"],tag:"사이즈 정보 택",ex:["간식 패키지","지퍼백에 귀여운 일러스트"],obj:"강아지",names:["멍구","보리","콩떡"],look:"큰 귀와 살짝 내민 혀, 목에 반다나를 맨 모습",bn:["PAWPAW","WOOF","DONG"]},
+sports:{l:"스포츠·아웃도어",coll:"러닝 티셔츠",cn:"RUN",sig:"러닝화",shape:"가벼운 러닝화",mat:"니트 갑피, 쿠션 미드솔",lp:"측면",use:"러닝복과 러닝화",mats:"기능성 메쉬, 나일론, 고무, 트랙",place:"새벽 강변 러닝 트랙",scene:"러닝복과 러닝화를 신고 달리는 모습",pose:"달리다가 숨을 고르며 서 있기",ppl:"2명",goods:["물병","헤어밴드","러닝 벨트","양말","수건","짐색"],tag:"기능 설명 택",ex:["신발 박스","측면에 큰 로고와 기록 그래픽"],obj:"토끼",names:["래빗","달리","토토"],look:"헤어밴드를 하고 운동화를 신은 모습",bn:["STRIDE","RUNWAY","GOAL"]}
+};
+const TG=[["10대 중고등학생","10대 학생"],["20대 대학생","20대 초반 대학생"],["2030 직장인","20대 후반 직장인"],["3040 부모","30대 부모"],["반려인","20대 반려인"],["운동을 좋아하는 2030","운동을 좋아하는 20대"]];
+function compose(p){
+  let s=(p.seed||1)*9301+49297;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  const pk=a=>a[Math.floor(r()*a.length)%a.length];
+  const M=MOODS[p.mood],C=CATS[p.cat];
+  const [mN,mH]=M.c[0],[sN,sH]=M.c[1];
+  const defP=M.c[2][1].toLowerCase();
+  const [pN,pH]=p.point&&p.point.toLowerCase()!==defP?["포인트 컬러",p.point.toUpperCase()]:M.c[2];
+  const sl=pk(M.slo),slo=(p.slogan||"").trim()||sl[0];
+  const cn=pk(C.names),ch=p.mode!=="sym";
+  const tg=p.tg>=0?TG[p.tg]:[(p.tt||"").trim()||"20대",(p.tt||"").trim()||"20대"];
+  const name=(p.name||"").trim()||pk(C.bn);
+  const v={"브랜드명":name,"제품군":C.l,"타깃 고객":tg[0],"분위기":`${M.l} (${M.mk})`,"영문 슬로건":slo,"한글 카피 1":sl[1],"한글 카피 2":sl[2],"키워드 4개":pk(M.kw),"메인 컬러 HEX":mH,"서브 컬러 HEX":sH,"포인트 컬러 HEX":pH,"어두운 컬러":M.dark,"서체 스타일":M.font,"그래픽 모티프":M.motif,"무드 키워드 3개":M.mk,"컬렉션 이름":C.cn,"시그니처 제품":C.sig,
+  "로고 그래픽 요소":pk(M.logo),"컬러 이름과 HEX":`${mN} ${mH}, ${sN} ${sH}, ${pN} ${pH}`,"타깃 인물":`${tg[1]} ${C.ppl}`,"사용 제품":C.use,"소재 3~4가지":C.mats,
+  "캐릭터 이름":cn,"동물/사물":C.obj,"캐릭터 스타일":M.cs,"성격 2~3개":M.pers,"외형 특징":`${C.look}, ${pN} 포인트 소품`,"심볼 요소":M.sym,"패턴 1":M.pat[0],"패턴 2":M.pat[1],"패턴 3":M.pat[2],"연출 배경 색":M.bgc,
+  "컬렉션 제품":C.coll,"A 이름":"LOGO EDITION","A 디자인":`${mN} ${C.coll}에 큰 로고`,"B 이름":ch?"CHARACTER EDITION":"SYMBOL EDITION","B 디자인":ch?`${sN} ${C.coll}에 ${cn} 캐릭터 그림`:`${sN} ${C.coll}에 ${M.sym} 심볼 패턴`,"C 이름":"SLOGAN EDITION","C 디자인":`${mN} ${C.coll}에 슬로건과 ${M.motif.split(",")[0]}`,
+  "형태":C.shape,"소재":C.mat,"컬러 구성":`${mN} 바탕에 ${pN} 포인트`,"로고 위치":C.lp,"연출 배경":M.sbg,"연출 요소":M.sfx.replace("{p}",pN),
+  "장소":C.place,"사용하는 모습":C.scene,"인물 수":C.ppl,"포즈":C.pose,"조명":M.light,
+  "쇼핑백 디자인":M.bag,"태그 디자인":`${C.tag}, ${mN} 바탕에 로고`,"추가 아이템":C.ex[0],"추가 아이템 디자인":C.ex[1],
+  "중앙 조형물":ch?`대형 ${cn} 캐릭터 조형물`:`대형 ${M.sym} 심볼 조형물`,"마감재":M.fin,"조명 스타일":M.ls,
+  "엔딩 배경 색":M.end,"강조 단어":slo.trim().split(/\s+/).pop(),"엔딩 로고 위치":"위"};
+  C.goods.forEach((g,k)=>v[`굿즈 ${k+1}`]=g);
+  return v;
+}
 const KEY="brandLab.v2";let lastStep=-1;
-let st={v:{...EX.sagak},done:[],step:0,big:false,cs:{}};
+let st={v:{...EX.sagak},done:[],step:0,big:false,cs:{},plan:null};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v)st={...st,...s}}catch(e){}
+if(!st.plan)st.plan={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -344,10 +412,11 @@ function step(){
   $("sNum").textContent=i;$("sTitle").textContent=s.t;$("sTool").textContent=s.tool;$("sMin").textContent=s.m;
   $("doneBtn").setAttribute("aria-pressed",st.done.includes(i));$("doneBtn").textContent=st.done.includes(i)?"완료됨 ✓":"이 단계 완료";
   $("facts").innerHTML=[["목표",s.goal],["산출물",s.out],["체크 포인트",s.chk]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
-  $("prompts").innerHTML=s.p.map((p,j)=>`<article class="pr" data-j="${j}"><div class="ph"><h3>${p.l}</h3>${p.a?`<span class="att">첨부: ${p.a}</span>`:""}</div>
+  const ph=s.p.map((p,j)=>`<article class="pr" data-j="${j}"><div class="ph"><h3>${p.l}</h3>${p.a?`<span class="att">첨부: ${p.a}</span>`:""}${i===3&&j<2&&((st.plan.mode!=="sym")===(j===0))?`<span class="chip" style="background:var(--acc);color:var(--on);font-weight:700">STEP 0에서 고른 방식</span>`:""}</div>
   <div class="body">${tpl(p.x)}</div>
-  <div class="pf"><span class="left" data-h="${j}"></span>${p.st?`<label><input type="checkbox" data-cs="${j}" ${st.cs[i+"-"+j]===false?"":"checked"}> 공통 스타일 포함</label>`:""}<button class="cp go" data-cp="${j}">복사</button></div></article>`).join("")
-  +`<div class="tip">${s.tip}</div>`;
+  <div class="pf"><span class="left" data-h="${j}"></span>${p.st?`<label><input type="checkbox" data-cs="${j}" ${st.cs[i+"-"+j]===false?"":"checked"}> 공통 스타일 포함</label>`:""}<button class="cp go" data-cp="${j}">복사</button></div></article>`).join("");
+  $("prompts").innerHTML=(i===0?`<details class="cs"><summary>(선택) AI로 이름·슬로건 아이디어 더 얻기</summary><div style="padding:0 12px 12px">${ph}</div></details>`:ph)+`<div class="tip">${s.tip}</div>`;
+  $("planner").style.display=i===0?"":"none";if(i===0)planner();
   $("csBox").style.display=s.p.some(p=>p.st)?"":"none";$("csBody").innerHTML=tpl(CS);
   $("caseProc").textContent=s.sagak;
   $("thumbs").innerHTML=s.g.length>1?s.g.map(([f,c],k)=>`<button data-g="${k}" aria-label="${c}"><img src="img/${f}.jpg" alt=""></button>`).join(""):"";
@@ -394,7 +463,7 @@ let undo=null,tt;
 function swap(v,msg){undo={v:{...st.v},done:[...st.done]};st.v=v;save();card();step();
   $("toastT").textContent=msg;$("toast").style.display="flex";clearTimeout(tt);tt=setTimeout(()=>$("toast").style.display="none",6000);}
 $("undoBtn").onclick=()=>{if(!undo)return;st.v=undo.v;st.done=undo.done;undo=null;save();card();strip();step();$("toast").style.display="none"};
-$("exSagak").onclick=()=>swap({...EX.sagak},"SAGAK 예시로 채웠어요.");
+$("exSagak").onclick=()=>{st.plan={...PDEF};swap({...EX.sagak},"SAGAK 예시로 채웠어요.")};
 $("clearAll").onclick=()=>swap({},"모든 빈칸을 비웠어요.");
 const big=()=>{document.body.classList.toggle("big",st.big);$("bigBtn").setAttribute("aria-pressed",st.big);$("bigBtn").textContent=st.big?"보통 크기":"크게 보기"};
 $("bigBtn").onclick=()=>{st.big=!st.big;save();big()};
@@ -410,6 +479,48 @@ $("tReset").onclick=()=>timerSet(S[st.step].m*60);
 $("totalMin").textContent=S.reduce((a,s)=>a+s.m,0);
 const h=/^#step-(\d+)$/.exec(location.hash);if(h)st.step=Math.min(11,+h[1]);
 addEventListener("hashchange",()=>{const m=/^#step-(\d+)$/.exec(location.hash);if(m&&+m[1]!==st.step)go(+m[1])});
+const PDEF={name:"SAGAK",cat:"stationery",mood:"minimal",tg:1,tt:"",mode:"char",point:"#8C8C8C",slogan:"",seed:1,nr:0};
+function planner(){
+  const p=st.plan,M=MOODS[p.mood];
+  const ch=(n,arr,cur)=>`<div class="chips">${arr.map(([v,l,x])=>`<label><input type="radio" name="${n}" value="${v}" ${String(v)===String(cur)?"checked":""}><span>${x||""}${l}</span></label>`).join("")}</div>`;
+  const filled=Object.keys(st.v).filter(k=>(st.v[k]||"").trim()).length;
+  $("planner").innerHTML=`<div class="plan">
+  <h3>내 브랜드 기획하기</h3><p class="sub">아래 6가지만 고르면 STEP 1~11의 빈칸이 어울리는 내용으로 자동으로 채워집니다.</p>
+  <div class="q"><b>1. 브랜드 이름</b><div class="row2"><input type="text" id="pName" value="${esc(p.name)}" placeholder="영문 1~2단어 (비우면 자동 추천)"><button id="pRec">이름 추천</button></div></div>
+  <div class="q"><b>2. 무엇을 파는 브랜드인가요?</b>${ch("cat",Object.entries(CATS).map(([k,c])=>[k,c.l]),p.cat)}</div>
+  <div class="q"><b>3. 어떤 분위기인가요?</b>${ch("mood",Object.entries(MOODS).map(([k,m])=>[k,m.l,`<span class="dots">${m.c.map(c=>`<i style="background:${c[1]}"></i>`).join("")}</span>`]),p.mood)}</div>
+  <div class="q"><b>4. 누구를 위한 브랜드인가요?</b>${ch("tg",TG.map((t,k)=>[k,t[0]]),p.tg)}<div class="row2" style="margin-top:8px"><input type="text" id="pTT" value="${esc(p.tt)}" placeholder="직접 입력 (예: 자취하는 20대)"></div></div>
+  <div class="q"><b>5. 브랜드의 얼굴</b>${ch("mode",[["char","귀여운 캐릭터"],["sym","심플한 심볼·패턴"]],p.mode)}</div>
+  <div class="q"><b>6. 포인트 컬러 <small>(분위기에 맞춰 자동 선택, 바꿔도 돼요)</small></b><div class="row2"><input type="color" id="pPoint" value="${esc(p.point)}" aria-label="포인트 컬러"><span class="sub">${esc(p.point.toUpperCase())}</span></div></div>
+  <div class="q"><b>+ 슬로건 <small>(선택 · 비워 두면 분위기에 맞게 자동)</small></b><div class="row2"><input type="text" id="pSlogan" value="${esc(p.slogan)}" placeholder="예: SHAPE YOUR THOUGHTS."></div></div>
+  <div class="genrow"><button class="go big" id="pGen">STEP 1~11 자동 구성하기</button><button id="pAgain">다른 조합으로 다시</button></div>
+  ${st.v["브랜드명"]?`<div class="res"><span class="sub">지금 채워진 브랜드 · 빈칸 ${filled}개 채움</span><span class="nm">${esc(st.v["브랜드명"])}</span><span class="sl">${esc(st.v["영문 슬로건"]||"")} ${esc(st.v["한글 카피 1"]||"")}</span>
+  <span class="sw3">${["메인 컬러 HEX","서브 컬러 HEX","포인트 컬러 HEX"].map(k=>`<i style="background:${esc(st.v[k]||"#fff")}"></i>`).join("")}<span class="sub">${esc(st.v["키워드 4개"]||"")}</span></span>
+  <button class="go" id="pGo" style="justify-self:start;margin-top:6px">STEP 1부터 확인하기 →</button></div>`:""}
+  </div>`;
+}
+function runGen(again){const p=st.plan;if(again)p.seed=(p.seed||1)+1;
+  const v=compose(p);if(!p.name.trim()){p.name=v["브랜드명"]}
+  if(!st.done.includes(0))st.done=[...st.done,0];
+  swap(v,again?"다른 조합으로 다시 채웠어요.":`${v["브랜드명"]}: STEP 1~11을 자동으로 채웠어요.`);strip();}
+$("planner").addEventListener("change",e=>{const t=e.target,p=st.plan;
+  if(t.name==="cat")p.cat=t.value;
+  if(t.name==="mood"){p.mood=t.value;p.point=MOODS[t.value].c[2][1]}
+  if(t.name==="tg"){p.tg=+t.value;p.tt=""}
+  if(t.name==="mode")p.mode=t.value;
+  if(t.id==="pPoint")p.point=t.value;
+  save();if(t.type==="radio"||t.id==="pPoint")planner();});
+$("planner").addEventListener("input",e=>{const t=e.target,p=st.plan;
+  if(t.id==="pName")p.name=t.value;
+  if(t.id==="pSlogan")p.slogan=t.value;
+  if(t.id==="pTT"){p.tt=t.value;p.tg=t.value.trim()?-1:1;document.querySelectorAll('#planner input[name=tg]').forEach(x=>x.checked=+x.value===p.tg)}
+  save();});
+$("planner").addEventListener("click",e=>{const id=e.target.id,p=st.plan;
+  if(id==="pRec"){const b=CATS[p.cat].bn;p.nr=((p.nr||0)+1)%b.length;p.name=b[p.nr];$("pName").value=p.name;save()}
+  if(id==="pGen")runGen(false);
+  if(id==="pAgain")runGen(true);
+  if(id==="pGo")go(1);});
+if(!st.plan.cat)st.plan={...PDEF,...st.plan};
 big();card();strip();step();
 }
 </script>
